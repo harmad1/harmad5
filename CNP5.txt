@@ -1,0 +1,68 @@
+11.Implementation of stop and wait protocol and Sliding Window Protocol
+
+stopnwait.c
+// Program for Stop and waitprotocol
+
+#include <stdio.h>
+#include <stdlib.h>
+
+void delay(int sec) {
+    for (long long i = 0; i < sec * 100000000LL; i++);
+}
+
+int main() {
+    int i = 1, noframes;
+    
+    printf("\n Enter number of frames: ");
+    scanf("%d", &noframes);
+    
+    while (noframes-- > 0) {
+        printf("\n Sending frame %d", i);
+        int x = rand() % 15;
+        
+        if (x % 5 == 0) {
+            printf("\n Waiting for 1 seconds\n");
+            delay(1);
+            printf(" Sending frame %d\n", i);
+        }
+        
+        printf("\n Acknowledgement received for frame %d\n", i++);
+    }
+    
+    printf("\n End of stop and wait protocol\n");
+    return 0;
+}
+
+----------------------------------------------------------------------------
+SLIDING WINDOW PROTOCOL
+
+program: slidingwindow.c
+
+#include <stdio.h>
+
+int main() {
+    int w, f, frames[50];
+    
+    printf("Enter window size: ");
+    scanf("%d", &w);
+    printf("\nEnter number of frames to transmit: ");
+    scanf("%d", &f);
+    printf("\nEnter %d frames: ", f);
+    
+    for (int i = 1; i <= f; i++)
+        scanf("%d", &frames[i]);
+    
+    printf("\nWith sliding window protocol the frames will be sent in the following manner (assuming no corruption of frames)\n\n");
+    printf("After sending %d frames at each stage sender waits for acknowledgement sent by the receiver\n\n", w);
+    
+    for (int i = 1; i <= f; i++) {
+        printf("%d ", frames[i]);
+        if (i % w == 0)
+            printf("\nAcknowledgement of above frames sent is received by sender\n\n");
+    }
+    
+    if (f % w != 0)
+        printf("\nAcknowledgement of above frames sent is received by sender\n");
+    
+    return 0;
+}
